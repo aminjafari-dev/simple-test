@@ -1,19 +1,21 @@
 <!doctype html>
 <html lang="en">
   <body>
-    <product></product>
+    <div id="app">
+      <product></product>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
     <script>
-      vue.component("product", {
+      Vue.component("product", {
         template: `
-                <div id="app">
-                    <h1> {{ name }} </h1>
-                    <img :src="product.variants[selectedVariant].image" alt="">
-                    <div v-for="variant in product.variants" @mouseover="updateVariant(variant.id)" :key = "variant.id" :style="{background: variant.color, width: '40px', height: '40px'}"></div>
+                <div>
+                    <h1> {{ title }} </h1>
+                    <img :src="variants[selectedVariant].image" alt="">
+                    <div v-for="variant in variants" @mouseover="updateVariant(variant.id)" :key = "variant.id" :style="{background: variant.color, width: '40px', height: '40px'}"></div>
                     <p>Cart ({{ cart }})</p>
                     <button @click="addToCart"> Add To Cart</button>
-                    <p v-if="product.variants[selectedVariant].quantity > 0"> In Stock: {{ product.variants[selectedVariant].quantity }}</p>
+                    <p v-if="variants[selectedVariant].quantity > 0"> In Stock: {{ variants[selectedVariant].quantity }}</p>
                     <p v-else> Out of Stock</p>
                 </div>`,
         data() {
@@ -51,8 +53,8 @@
           },
         },
         computed: {
-          name() {
-            return this.product.brand + " " + this.product.name;
+          title() {
+            return this.brand + " " + this.name;
           },
         },
       });
