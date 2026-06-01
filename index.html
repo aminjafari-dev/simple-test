@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <body>
+    <product></product>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+    <script>
+      vue.component("product", {
+        template: `
+                <div id="app">
+                    <h1> {{ name }} </h1>
+                    <img :src="product.variants[selectedVariant].image" alt="">
+                    <div v-for="variant in product.variants" @mouseover="updateVariant(variant.id)" :key = "variant.id" :style="{background: variant.color, width: '40px', height: '40px'}"></div>
+                    <p>Cart ({{ cart }})</p>
+                    <button @click="addToCart"> Add To Cart</button>
+                    <p v-if="product.variants[selectedVariant].quantity > 0"> In Stock: {{ product.variants[selectedVariant].quantity }}</p>
+                    <p v-else> Out of Stock</p>
+                </div>`,
+        data() {
+          return {
+            brand: "Brand 1",
+            name: "Product 1",
+            description: "This is a product description",
+            variants: [
+              {
+                id: 0,
+                color: "red",
+                image:
+                  "https://www.equinetmedia.com/hubfs/How-to-find-b2b-blog-images.png",
+                quantity: 0,
+              },
+              {
+                id: 1,
+                color: "blue",
+                image:
+                  "https://st.depositphotos.com/1288351/3083/i/450/depositphotos_30833343-stock-photo-deep-space-planet.jpg",
+                quantity: 10,
+              },
+            ],
+
+            selectedVariant: 0,
+            cart: 0,
+          };
+        },
+        methods: {
+          updateVariant(id) {
+            this.selectedVariant = id;
+          },
+          addToCart() {
+            this.cart += 1;
+          },
+        },
+        computed: {
+          name() {
+            return this.product.brand + " " + this.product.name;
+          },
+        },
+      });
+      new Vue({
+        el: "#app",
+      });
+    </script>
+  </body>
+</html>
